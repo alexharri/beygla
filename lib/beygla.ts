@@ -56,9 +56,10 @@ function applyCaseToName(caseStr: Case, name: string) {
         ["dóttir", "ir,ur,ur,ur"],
         ["bur", ",,i,s"],
       ]) {
-        if (!name.endsWith(ending)) continue;
-        name = name.split(ending)[0];
-        return name + declineName(ending, declension, caseStr);
+        // declineName only touches the end of the string, so the patronymic
+        // prefix (already genitive) is kept as is
+        if (name.endsWith(ending))
+          return declineName(name, declension, caseStr);
       }
     }
   }

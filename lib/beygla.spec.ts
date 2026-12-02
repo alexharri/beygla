@@ -140,6 +140,7 @@ function runTests(beygla: typeof import("./beygla"), strict: boolean) {
           ["Jónsson", "Jónsson", "Jónssyni", "Jónssonar"],
           ["Jónsdóttir", "Jónsdóttur", "Jónsdóttur", "Jónsdóttur"],
           ["Jónsbur", "Jónsbur", "Jónsburi", "Jónsburs"],
+          ["Samsonsson", "Samsonsson", "Samsonssyni", "Samsonssonar"],
         ];
 
         for (const group of nameGroups) {
