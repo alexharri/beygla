@@ -182,6 +182,7 @@ function runTests(beygla: typeof import("./beygla"), strict: boolean) {
           ["Kristólín", ",,,ar"],
           ["Jasper", ",,,s"],
           ["Agok", ",,,s"],
+          ["Lennon", ",,,s"],
         ];
 
         for (const [name, declension] of tests) {
@@ -196,7 +197,6 @@ function runTests(beygla: typeof import("./beygla"), strict: boolean) {
           "Emanuel",
           "Frederik",
           "Evan",
-          "Lennon",
           "Kaín",
         ];
 
