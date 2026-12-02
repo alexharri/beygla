@@ -3,7 +3,8 @@ import { extractDeclension } from "./read/extractDeclension";
 import serializedInput from "./read/serializedInput";
 import mode from "./read/mode";
 
-const trie = deserializeTrie(serializedInput);
+// Deserialized on first use, so importing beygla costs nothing up front
+let trie: ReturnType<typeof deserializeTrie> | undefined;
 
 type Case =
   // Icelandic cases
@@ -121,6 +122,7 @@ export function getDeclensionForName(name: string): string | null {
   if (name.split(/\s+/).length > 1)
     throw new Error("Name must not include whitespace");
 
+  trie ||= deserializeTrie(serializedInput);
   const declension = extractDeclension(trie, name);
   if (declension) {
     // Ensure that the declension applies to the name. This guard is useful when

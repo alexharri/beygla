@@ -3,6 +3,7 @@
   "main": "beygla.js",
   "module": "beygla.esm.js",
   "types": "beygla.d.ts",
+  "sideEffects": false,
   "scripts": {
     "test": "jest",
     "test:names-build": "TEST_BUILD=true jest beygla.spec.ts",
