@@ -24,11 +24,12 @@ export function decodeNames(data: string): TrieNode {
   return stack[0];
 }
 
-const trie = decodeNames(serializedNames);
+// Decoded on first use, so importing beygla/strict costs nothing up front
+let trie: TrieNode | undefined;
 
 function isIcelandicName(name: string): boolean {
   name = name.toLowerCase();
-  let curr = trie;
+  let curr = (trie ||= decodeNames(serializedNames));
   for (let i = 0; curr && i < name.length; i++) {
     curr = curr.c[name[i]];
   }
