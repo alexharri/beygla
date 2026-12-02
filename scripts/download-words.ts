@@ -32,7 +32,7 @@ const unzip = async () => {
               reject(err);
               return;
             }
-            readStream.on("end", () => resolve());
+            writeStream.on("finish", () => resolve());
             readStream.pipe(writeStream);
           });
           return;
